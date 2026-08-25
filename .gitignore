@@ -1,0 +1,5 @@
+bin/
+*.class
+__MACOSX/
+.DS_Store
+desktop.ini
