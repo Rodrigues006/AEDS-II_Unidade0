@@ -119,7 +119,22 @@ public class App {
     
     /** Lista todos os produtos cadastrados, numerados, um por linha */
     static void listarTodosOsProdutos() {
-    	
+        cabecalho();
+        System.out.println("PRODUTOS CADASTRADOS");
+
+        if (quantosProdutos == 0) {
+            System.out.println("Nenhum produto cadastrado.");
+            return;
+        }
+
+        for (int i = 0; i < quantosProdutos; i++) {
+            try {
+                System.out.println((i + 1) + " - " + produtosCadastrados[i]);
+            } catch (Exception e) {
+                System.out.println((i + 1) + " - " + produtosCadastrados[i].descricao
+                        + " (dado inválido: " + e.getMessage() + ")");
+            }
+        }
     }
     
     /**
@@ -127,8 +142,46 @@ public class App {
      * cria o objeto adequado de acordo com o tipo, inclui o produto no vetor.
      */
     static void cadastrarProduto() {
-    	
-    }  
+        cabecalho();
+        System.out.println("CADASTRO DE NOVO PRODUTO");
+
+        if (quantosProdutos >= produtosCadastrados.length) {
+            System.out.println("Não há espaço para novos produtos.");
+            return;
+        }
+
+        try {
+            System.out.print("Tipo (1 - não perecível / 2 - perecível): ");
+            int tipo = Integer.parseInt(teclado.nextLine().trim());
+
+            System.out.print("Descrição: ");
+            String desc = teclado.nextLine().trim();
+
+            System.out.print("Preço de custo: ");
+            double custo = Double.parseDouble(teclado.nextLine().trim().replace(",", "."));
+
+            System.out.print("Margem de lucro (ex.: 0.30): ");
+            double margem = Double.parseDouble(teclado.nextLine().trim().replace(",", "."));
+
+            Produto novo;
+
+            if (tipo == 2) {
+                System.out.print("Data de validade (dd/mm/aaaa): ");
+                DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                LocalDate validade = LocalDate.parse(teclado.nextLine().trim(), formato);
+                novo = new ProdutoPerecivel(desc, custo, margem, validade);
+            } else {
+                novo = new ProdutoNaoPerecivel(desc, custo, margem);
+            }
+
+            produtosCadastrados[quantosProdutos] = novo;
+            quantosProdutos++;
+            System.out.println("Produto cadastrado com sucesso.");
+
+        } catch (Exception e) {
+            System.out.println("Não foi possível cadastrar: " + e.getMessage());
+        }
+    }
     
 	public static void main(String[] args) {
 		teclado = new Scanner(System.in, Charset.forName("UTF-8"));
