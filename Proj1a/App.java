@@ -110,7 +110,60 @@ public class App {
         return vetor;      
     }
     
+    /**
+     * Imprime uma linha da tabela de resultados.
+     * @param algoritmo Número do algoritmo testado.
+     * @param n Tamanho da entrada usada no teste.
+     * @param tempoMs Tempo de execução, em milissegundos.
+     */
+    static void imprimirResultado(int algoritmo, int n, double tempoMs) {
+        System.out.printf("%9d ; %12d ; %15d ; %12.3f%n", algoritmo, n, operacoes, tempoMs);
+    }
+
     public static void main(String[] args) {
-        
+        System.out.println("Algoritmo ;            n ;      Operacoes ;   Tempo (ms)");
+
+        // Algoritmos 1 e 2: teste grande.
+        for (int tamanho : TAMANHOS_TESTE_GRANDE) {
+            int[] vetor = gerarVetor(tamanho);
+
+            operacoes = 0;
+            long inicio = System.nanoTime();
+            codigo1(vetor);
+            long fim = System.nanoTime();
+            imprimirResultado(1, tamanho, (fim - inicio) * NANO_TO_MILLI);
+
+            operacoes = 0;
+            inicio = System.nanoTime();
+            codigo2(vetor);
+            fim = System.nanoTime();
+            imprimirResultado(2, tamanho, (fim - inicio) * NANO_TO_MILLI);
+
+            vetor = null;
+            System.gc();
+        }
+
+        // Algoritmo 3: teste médio.
+        for (int tamanho : TAMANHOS_TESTE_MEDIO) {
+            int[] vetor = gerarVetor(tamanho);
+
+            operacoes = 0;
+            long inicio = System.nanoTime();
+            codigo3(vetor);
+            long fim = System.nanoTime();
+            imprimirResultado(3, tamanho, (fim - inicio) * NANO_TO_MILLI);
+
+            vetor = null;
+            System.gc();
+        }
+
+        // Algoritmo 4: teste pequeno. O algoritmo recebe o próprio 'n', não um vetor.
+        for (int n : TAMANHOS_TESTE_PEQUENO) {
+            operacoes = 0;
+            long inicio = System.nanoTime();
+            codigo4(n);
+            long fim = System.nanoTime();
+            imprimirResultado(4, n, (fim - inicio) * NANO_TO_MILLI);
+        }
     }
 }
