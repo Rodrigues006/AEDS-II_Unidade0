@@ -34,41 +34,46 @@ public class App {
     static long operacoes;
     
     /**
-     * Código de teste 1. Este método...
+     * Código de teste 1. Este método percorre as posições pares do 
+     * vetor somando o resto da divisão por 2 de cada elemento visitado.
      * @param vetor Vetor com dados para teste.
-     * @return Uma resposta que significa....
+     * @return Quantidade de valores ímpares nas posições pares do vetor.
      */
     static int codigo1(int[] vetor) {
         int resposta = 0;
         for (int i = 0; i < vetor.length; i += 2) {
             resposta += vetor[i] % 2;
+            operacoes++;
         }
         return resposta;
     }
 
     /**
-     * Código de teste 2. Este método...
+     * Código de teste 2. Este método conta iterações em um laço interno 
+     * cujo limite é reduzido pela metade a cada passo do laço externo.
      * @param vetor Vetor com dados para teste.
-     * @return Uma resposta que significa....
+     * @return Quantidade de iterações realizadas no laço interno.
      */
     static int codigo2(int[] vetor) {
         int contador = 0;
         for (int k = (vetor.length - 1); k > 0; k /= 2) {
             for (int i = 0; i <= k; i++) {
                 contador++;
+                operacoes++;
             }
         }
         return contador;
     }
 
     /**
-     * Código de teste 3. Este método...
+     * Código de teste 3. Ordenação por seleção (selection sort).
      * @param vetor Vetor com dados para teste.
      */
     static void codigo3(int[] vetor) {
         for (int i = 0; i < vetor.length - 1; i++) {
             int menor = i;
             for (int j = i + 1; j < vetor.length; j++) {
+                operacoes++;
                 if (vetor[j] < vetor[menor])
                     menor = j;
             }
@@ -79,11 +84,13 @@ public class App {
     }
 
     /**
-     * Código de teste 4 (recursivo). Este método...
+     * Código de teste 4 (recursivo). Este método calcula o n-ésimo
+     * termo da sequência de Fibonacci usando recursividade.
      * @param n Ponto inicial do algoritmo
-     * @return Um inteiro que significa...
+     * @return n-ésimo termo da sequência de Fibonacci.
      */
     static int codigo4(int n) {
+        operacoes++;
         if (n <= 2)
             return 1;
         else
